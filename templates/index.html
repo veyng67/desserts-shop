@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Кондитерская Екатерины</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -28,18 +29,12 @@
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         #banti-bg {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            overflow: hidden;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; pointer-events: none; overflow: hidden;
         }
         .bantik {
-            position: absolute;
-            opacity: 0.3;
-            animation-name: floatUp;
-            animation-timing-function: linear;
-            animation-iteration-count: infinite;
+            position: absolute; opacity: 0.3;
+            animation-name: floatUp; animation-timing-function: linear; animation-iteration-count: infinite;
         }
         @keyframes floatUp {
             0% { transform: translateY(110vh) translateX(0) rotate(0deg) scale(0.8); }
@@ -78,61 +73,26 @@
         }
         .card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(214, 138, 156, 0.15); }
 
-        /* === Слайдер в карточке === */
+        /* Слайдер */
         .slider {
-            position: relative;
-            width: 100%;
-            height: 170px;
-            border-radius: 14px;
-            overflow: hidden;
-            margin-bottom: 16px;
-            background: #fceef1;
+            position: relative; width: 100%; height: 170px; border-radius: 14px;
+            overflow: hidden; margin-bottom: 16px; background: #fceef1;
         }
-        .slider-track {
-            display: flex;
-            height: 100%;
-            transition: transform 0.35s ease;
-        }
-        .slider-track img {
-            flex: 0 0 100%;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            user-select: none;
-        }
+        .slider-track { display: flex; height: 100%; transition: transform 0.35s ease; }
+        .slider-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
         .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 28px; height: 28px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255,255,255,0.85);
-            color: #c47488;
-            font-size: 16px;
-            line-height: 1;
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            opacity: 0;
-            transition: opacity 0.2s, background 0.2s;
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 28px; height: 28px; border-radius: 50%; border: none;
+            background: rgba(255,255,255,0.85); color: #c47488; font-size: 16px; line-height: 1;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); opacity: 0; transition: opacity 0.2s, background 0.2s;
         }
         .slider:hover .slider-btn { opacity: 1; }
         .slider-btn:hover { background: #fff; }
         .slider-btn.prev { left: 8px; }
         .slider-btn.next { right: 8px; }
-        .slider-dots {
-            position: absolute;
-            bottom: 8px; left: 0; right: 0;
-            display: flex; justify-content: center; gap: 6px;
-        }
-        .slider-dots span {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: rgba(255,255,255,0.6);
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
-        }
+        .slider-dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+        .slider-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.6); cursor: pointer; transition: background 0.2s, transform 0.2s; }
         .slider-dots span.active { background: #fff; transform: scale(1.25); }
 
         .badge {
@@ -144,22 +104,101 @@
         .price { font-size: 20px; font-weight: 700; color: #c47488; margin-bottom: 16px; }
         .price small { font-size: 13px; color: #bbb; font-weight: 500; }
 
-        .about-us {
-            background: #fff; border-radius: 24px; padding: 40px; margin-bottom: 60px;
-            border: 1px solid #fcf0f2; box-shadow: 0 8px 30px rgba(214, 138, 156, 0.05);
-            text-align: center;
+        
+        .card-add-form { margin-top: auto; }
+        .card-add-btn {
+            width: 100%; padding: 10px 12px; background: #d68a9c; color: #fff;
+            border: none; border-radius: 12px; font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s, transform 0.1s; font-family: inherit;
         }
-        .about-us h2 { color: #86515d; font-size: 28px; margin: 0 0 16px 0; font-weight: 700; }
-        .about-us p { color: #777; font-size: 16px; line-height: 1.8; max-width: 700px; margin: 0 auto; }
+        .card-add-btn:hover { background: #c47488; }
+        .card-add-btn:active { transform: scale(0.98); }
 
-        .footer {
-            background: #fff; border-top: 1px solid #fcf0f2; padding: 50px 20px 20px; flex-shrink: 0;
+       
+        .about-us {
+            background: linear-gradient(135deg, #fff 0%, #fdf2f5 100%);
+            border-radius: 28px;
+            padding: 48px 40px;
+            margin-bottom: 60px;
+            border: 1px solid #f9e4e9;
+            box-shadow: 0 12px 40px rgba(214, 138, 156, 0.10);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
         }
-        .footer-container {
-            max-width: 1000px; margin: 0 auto; display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;
-            margin-bottom: 40px;
+        .about-us .about-content h2 {
+            color: #86515d;
+            font-size: 28px;
+            margin: 0 0 16px 0;
+            font-weight: 700;
         }
+        .about-us .about-content p {
+            color: #777;
+            font-size: 15.5px;
+            line-height: 1.7;
+            margin: 0 0 24px 0;
+        }
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14.5px;
+            color: #6f5a5f;
+            font-weight: 500;
+        }
+        .about-feature .icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #fceef1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .about-feature .icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #d68a9c;
+        }
+        .about-visual {
+            background: #fceef1;
+            border-radius: 22px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 260px;
+        }
+        .about-visual .bow {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 18px;
+            animation: floatBow 4s ease-in-out infinite;
+        }
+        @keyframes floatBow {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .about-visual .quote {
+            color: #86515d;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            max-width: 220px;
+        }
+
+        .footer { background: #fff; border-top: 1px solid #fcf0f2; padding: 50px 20px 20px; flex-shrink: 0; }
+        .footer-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
         .footer-col h3 { color: #86515d; font-size: 20px; margin: 0 0 12px 0; font-weight: 700; }
         .footer-col h4 { color: #4a4a4a; font-size: 16px; margin: 0 0 12px 0; font-weight: 600; }
         .footer-col p { color: #999; font-size: 14px; line-height: 1.6; margin: 0 0 8px 0; }
@@ -167,11 +206,7 @@
         .footer-col ul li { margin-bottom: 8px; }
         .footer-col a { color: #d68a9c; text-decoration: none; font-weight: 500; font-size: 14px; transition: color 0.2s; }
         .footer-col a:hover { color: #c47488; text-decoration: underline; }
-
-        .footer-bottom {
-            max-width: 1000px; margin: 0 auto; padding-top: 20px;
-            border-top: 1px solid #fcf0f2; text-align: center;
-        }
+        .footer-bottom { max-width: 1000px; margin: 0 auto; padding-top: 20px; border-top: 1px solid #fcf0f2; text-align: center; }
         .footer-bottom p { color: #ccc; font-size: 13px; margin: 0; }
 
         .scroll-top {
@@ -184,10 +219,19 @@
         .scroll-top.show { opacity: 1; visibility: visible; }
         .scroll-top:hover { background: #c47488; transform: translateY(-3px); }
         .scroll-top svg { width: 24px; height: 24px; fill: #fff; }
+
+        @media (max-width: 800px) {
+            .about-us {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+            }
+            .about-visual {
+                min-height: 200px;
+            }
+        }
     </style>
 </head>
 <body>
-
     <div id="banti-bg"></div>
 
     <div id="splash">
@@ -216,8 +260,8 @@
             <div class="section-title">Наш ассортимент</div>
             <div class="grid">
                 {% for cake in cakes %}
-                <a href="/cake/{{ cake.id }}" style="text-decoration: none; display: flex; flex-direction: column;">
-                    <div class="card" style="flex-grow: 1;">
+                <div class="card" style="flex-grow: 1;">
+                    <a href="/cake/{{ cake.id }}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex-grow: 1;">
                         {% if cake.images %}
                             <div class="slider" data-slider>
                                 <div class="slider-track">
@@ -241,14 +285,61 @@
                         <div class="name">{{ cake.name }}</div>
                         <div class="desc">{{ cake.desc }}</div>
                         <div class="price">{{ cake.price }} <small>руб.</small></div>
-                    </div>
-                </a>
+                    </a>
+
+                    <form method="POST" action="/add/{{ cake.id }}" class="card-add-form">
+                        <button type="submit" class="card-add-btn">+ В корзину</button>
+                    </form>
+                </div>
                 {% endfor %}
             </div>
 
             <div class="about-us">
-                <h2>О кондитерской Екатерины</h2>
-                <p>Мы специализируемся на создании мини-тортов (бенто) и изысканных десертов. В нашей работе нет места сомнительным ингредиентам — только свежие сливки, настоящее масло и качественный шоколад. Каждый заказ готовится вручную с вниманием к деталям, чтобы вы и ваши близкие получили настоящее удовольствие.</p>
+                <div class="about-content">
+                    <h2>О кондитерской Екатерины</h2>
+                    <p>Мы специализируемся на создании мини-тортов (бенто) и изысканных десертов. В нашей работе нет места сомнительным ингредиентам — только свежие сливки, настоящее масло и качественный шоколад.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            </span>
+                            Готовим вручную с вниманием к деталям
+                        </div>
+                        <div class="about-feature">
+                            <span class="icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            </span>
+                            Только натуральные и свежие продукты
+                        </div>
+                        <div class="about-feature">
+                            <span class="icon">
+                                <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM17 12V9.5h2.5l1.96 2.5H17z"/></svg>
+                            </span>
+                            Доставим к вашему празднику
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-visual">
+                    <svg class="bow" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ab1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde4e8"/>
+                                <stop offset="100%" stop-color="#f0b3c0"/>
+                            </linearGradient>
+                            <linearGradient id="ab2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde4e8"/>
+                                <stop offset="100%" stop-color="#e8a2b2"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M60 60 C60 60, 30 20, 10 35 C-5 50, 10 80, 35 80 C60 80, 60 60, 60 60 Z" fill="url(#ab1)" stroke="#e8a2b2" stroke-width="1.5"/>
+                        <path d="M60 60 C60 60, 90 20, 110 35 C125 50, 110 80, 85 80 C60 80, 60 60, 60 60 Z" fill="url(#ab2)" stroke="#e8a2b2" stroke-width="1.5"/>
+                        <path d="M55 60 C55 60, 20 100, 40 115 C60 130, 75 100, 60 70 Z" fill="url(#ab1)" stroke="#e8a2b2" stroke-width="1.5"/>
+                        <path d="M65 60 C65 60, 100 100, 80 115 C60 130, 45 100, 60 70 Z" fill="url(#ab2)" stroke="#e8a2b2" stroke-width="1.5"/>
+                        <ellipse cx="60" cy="60" rx="12" ry="10" fill="#fde4e8" stroke="#e8a2b2" stroke-width="1.5"/>
+                    </svg>
+                    <div class="quote">«Сладкое настроение для вашего праздника»</div>
+                </div>
             </div>
         </div>
     </div>
@@ -342,7 +433,7 @@
         for(let i = 0; i < 15; i++) { createBantik(); }
         setInterval(createBantik, 2500);
 
-        /* === Слайдеры === */
+
         document.querySelectorAll('[data-slider]').forEach(slider => {
             const track = slider.querySelector('.slider-track');
             const imgs = track.querySelectorAll('img');
@@ -374,6 +465,22 @@
                         update();
                     });
                 });
+            }
+        });
+
+        
+        document.querySelectorAll('.card-add-form').forEach(form => {
+            form.addEventListener('submit', () => {
+                sessionStorage.setItem('scrollPos', window.scrollY);
+            });
+        });
+
+
+        window.addEventListener('load', () => {
+            const pos = sessionStorage.getItem('scrollPos');
+            if (pos !== null) {
+                window.scrollTo(0, parseInt(pos, 10));
+                sessionStorage.removeItem('scrollPos');
             }
         });
     </script>
