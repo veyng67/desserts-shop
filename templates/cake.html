@@ -12,22 +12,78 @@
             background: #fff9f9; margin: 0; min-height: 100vh; padding-bottom: 60px; color: #4a4a4a;
         }
         .wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
-        
+
         .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-top: 10px; }
         .logo { color: #c47488; font-size: 24px; font-weight: 700; text-decoration: none; }
         .cart-link {
-            background: #fff; color: #c47488; padding: 10px 20px; border-radius: 20px; 
+            background: #fff; color: #c47488; padding: 10px 20px; border-radius: 20px;
             text-decoration: none; font-weight: 600; box-shadow: 0 4px 15px rgba(214, 138, 156, 0.15); font-size: 14px;
             transition: all 0.2s;
         }
         .cart-link:hover { box-shadow: 0 6px 20px rgba(214, 138, 156, 0.25); transform: translateY(-1px); }
-        
+
         .product-card {
             background: #fff; border-radius: 24px; padding: 30px;
             box-shadow: 0 8px 30px rgba(214, 138, 156, 0.08); border: 1px solid #fcf0f2;
             display: flex; gap: 40px; flex-wrap: wrap;
         }
-        
+
+        /* === Слайдер === */
+        .slider {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #fceef1;
+        }
+        .slider-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.4s ease;
+        }
+        .slider-track img {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            user-select: none;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.85);
+            color: #c47488;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            opacity: 0.9;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .slider-btn:hover { background: #fff; transform: translateY(-50%) scale(1.05); }
+        .slider-btn.prev { left: 12px; }
+        .slider-btn.next { right: 12px; }
+        .slider-dots {
+            position: absolute;
+            bottom: 12px; left: 0; right: 0;
+            display: flex; justify-content: center; gap: 8px;
+        }
+        .slider-dots span {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .slider-dots span.active { background: #fff; transform: scale(1.25); }
+
         .product-image {
             width: 400px; height: 400px; background: #fceef1; border-radius: 20px;
             display: flex; align-items: center; justify-content: center;
@@ -38,7 +94,7 @@
         h1 { color: #333; font-size: 32px; margin: 0 0 10px 0; font-weight: 700; }
         .price { font-size: 28px; font-weight: 700; color: #c47488; margin-bottom: 20px; }
         .desc { font-size: 16px; color: #777; line-height: 1.6; margin-bottom: 24px; }
-        
+
         .specs { background: #faf5f5; padding: 16px 20px; border-radius: 16px; margin-bottom: 24px; }
         .spec-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; color: #555; }
         .spec-row:last-child { margin-bottom: 0; }
@@ -46,13 +102,18 @@
 
         button.add {
             width: 100%; padding: 16px; background: #d68a9c; color: #fff;
-            border: none; border-radius: 14px; font-size: 16px; font-weight: 600; 
+            border: none; border-radius: 14px; font-size: 16px; font-weight: 600;
             cursor: pointer; transition: background 0.2s; margin-top: auto;
         }
         button.add:hover { background: #c47488; }
-        
+
         .back-link { display: inline-block; margin-top: 24px; color: #c47488; text-decoration: none; font-weight: 600; font-size: 14px; }
         .back-link:hover { text-decoration: underline; }
+
+        @media (max-width: 700px) {
+            .slider { width: 100%; height: 300px; }
+            .product-image { width: 100%; height: 300px; font-size: 80px; }
+        }
     </style>
 </head>
 <body>
@@ -63,25 +124,79 @@
         </div>
 
         <div class="product-card">
-            <div class="product-image">{{ cake.name[0] }}</div>
-            
+            {% if cake.images %}
+                <div class="slider" data-slider>
+                    <div class="slider-track">
+                        {% for img in cake.images %}
+                            <img src="{{ url_for('static', filename=img) }}" alt="{{ cake.name }}">
+                        {% endfor %}
+                    </div>
+                    {% if cake.images|length > 1 %}
+                    <button type="button" class="slider-btn prev" data-prev>‹</button>
+                    <button type="button" class="slider-btn next" data-next>›</button>
+                    <div class="slider-dots">
+                        {% for img in cake.images %}
+                            <span data-dot="{{ loop.index0 }}" {% if loop.first %}class="active"{% endif %}></span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="product-image">{{ cake.name[0] }}</div>
+            {% endif %}
+
             <div class="product-info">
                 <h1>{{ cake.name }}</h1>
                 <div class="price">{{ cake.price }} <small>руб.</small></div>
                 <div class="desc">{{ cake.desc }}</div>
-                
+
                 <div class="specs">
+                    {% if cake.weight %}
                     <div class="spec-row"><span class="spec-label">Вес:</span> <span>{{ cake.weight }}</span></div>
+                    {% endif %}
+                    {% if cake.filling %}
                     <div class="spec-row"><span class="spec-label">Начинка:</span> <span>{{ cake.filling }}</span></div>
+                    {% endif %}
                 </div>
 
                 <form method="POST" action="/add/{{ cake.id }}">
                     <button type="submit" class="add">Добавить в корзину</button>
                 </form>
-                
+
                 <a href="/" class="back-link">← Вернуться к выбору тортов</a>
             </div>
         </div>
     </div>
-</body>
-</html>
+
+    <script>
+        document.querySelectorAll('[data-slider]').forEach(slider => {
+            const track = slider.querySelector('.slider-track');
+            const imgs = track.querySelectorAll('img');
+            const dots = slider.querySelectorAll('[data-dot]');
+            const prev = slider.querySelector('[data-prev]');
+            const next = slider.querySelector('[data-next]');
+            let index = 0;
+
+            function update() {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((d, i) => d.classList.toggle('active', i === index));
+            }
+
+            if (imgs.length > 1) {
+                prev.addEventListener('click', () => {
+                    index = (index - 1 + imgs.length) % imgs.length;
+                    update();
+                });
+                next.addEventListener('click', () => {
+                    index = (index + 1) % imgs.length;
+                    update();
+                });
+                dots.forEach((d, i) => {
+                    d.addEventListener('click', () => {
+                        index = i;
+                        update();
+                    });
+                });
+            }
+        });
+    </script>
