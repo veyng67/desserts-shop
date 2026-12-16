@@ -32,8 +32,11 @@
         .remove button:hover { color: #c62828; }
         .total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; color: #c2185b; margin-top: 8px; }
         label { display: block; margin: 14px 0 6px; font-weight: 600; color: #444; font-size: 14px; }
-        input[type="text"] { width: 100%; padding: 12px 14px; border: 1.5px solid #eee; border-radius: 10px; font-size: 15px; outline: none; }
-        input[type="text"]:focus { border-color: #c2185b; }
+        input[type="text"], input[type="tel"] {
+            width: 100%; padding: 12px 14px; border: 1.5px solid #eee; border-radius: 10px;
+            font-size: 15px; outline: none;
+        }
+        input[type="text"]:focus, input[type="tel"]:focus { border-color: #c2185b; }
         button.submit { margin-top: 18px; width: 100%; padding: 14px; background: #c2185b; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
         button.submit:hover { background: #a01548; }
         .msg { padding: 14px; border-radius: 10px; font-size: 14px; text-align: center; margin-bottom: 16px; }
@@ -45,6 +48,9 @@
             border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; margin-top: 15px; transition: background 0.2s;
         }
         .btn-goto:hover { background: #a01548; }
+        .captcha-hint {
+            font-size: 12px; color: #999; margin-top: 4px;
+        }
     </style>
 </head>
 <body>
@@ -91,10 +97,15 @@
                 <input type="text" id="name" name="name" required>
 
                 <label for="phone">Телефон</label>
-                <input type="tel" id="phone" name="phone" placeholder="+7 900 123-45-67" 
-       pattern="[0-9\s\+\-\(\)]{10,20}" 
-       title="Пожалуйста, используйте только цифры, пробелы, скобки, плюс и тире"
-       required>
+                <input type="tel" id="phone" name="phone" placeholder="+7 900 123-45-67"
+                       pattern="[0-9\s\+\-\(\)]{10,20}"
+                       title="Пожалуйста, используйте только цифры, пробелы, скобки, плюс и тире"
+                       required>
+
+                <label for="captcha">Проверочный вопрос: {{ captcha_a }} + {{ captcha_b }} = ?</label>
+                <input type="text" id="captcha" name="captcha" inputmode="numeric"
+                       placeholder="Введите ответ" required>
+                <div class="captcha-hint">Это нужно, чтобы защитить магазин от случайных заказов.</div>
 
                 <button type="submit" class="submit">Оформить заказ</button>
             </form>

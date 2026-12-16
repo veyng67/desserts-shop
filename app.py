@@ -1,5 +1,6 @@
 import os
 import re
+import time
 from flask import Flask, render_template, request, session, redirect, url_for
 import requests
 
@@ -66,6 +67,10 @@ CAKES = [
     },
 ]
 
+# Антиспам: IP -> время последнего заказа
+LAST_ORDER = {}
+ORDER_COOLDOWN = 60  # секунд между заказами с одного IP
+
 
 def find_cake(cake_id):
     return next((c for c in CAKES if c["id"] == cake_id), None)
@@ -116,6 +121,12 @@ def send_order_notification(name, phone, items, total):
         print(f"Ошибка отправки: {e}")
 
 
+def make_captcha():
+    a = int(time.time()) % 7 + 2
+    b = int(time.time()) % 5 + 3
+    return a, b, a + b
+
+
 @app.route("/")
 def index():
     cart = get_cart()
@@ -148,7 +159,10 @@ def add_to_cart(cake_id):
 def cart_page():
     items, total = cart_details()
     cart_count = sum(get_cart().values())
-    return render_template("cart.html", items=items, total=total, cart_count=cart_count)
+    a, b, _ = make_captcha()
+    session["captcha_answer"] = a + b
+    return render_template("cart.html", items=items, total=total, cart_count=cart_count,
+                           captcha_a=a, captcha_b=b)
 
 
 @app.route("/cart/inc/<cake_id>", methods=["POST"])
@@ -183,22 +197,50 @@ def cart_remove(cake_id):
 def checkout():
     name = request.form.get("name", "").strip()
     phone = request.form.get("phone", "").strip()
+    captcha = request.form.get("captcha", "").strip()
     items, total = cart_details()
     cart_count = sum(get_cart().values())
 
     if not items:
         return redirect(url_for("cart_page"))
+
+    ip = request.remote_addr or "unknown"
+    now = time.time()
+    if ip in LAST_ORDER and now - LAST_ORDER[ip] < ORDER_COOLDOWN:
+        a, b, _ = make_captcha()
+        session["captcha_answer"] = a + b
+        return render_template("cart.html", items=items, total=total, cart_count=cart_count,
+                               captcha_a=a, captcha_b=b,
+                               error="Слишком частый заказ. Попробуйте через минуту.")
+
     if not name or not phone:
-        return render_template("cart.html", items=items, total=total, cart_count=cart_count, error="Укажите имя и телефон")
+        a, b, _ = make_captcha()
+        session["captcha_answer"] = a + b
+        return render_template("cart.html", items=items, total=total, cart_count=cart_count,
+                               captcha_a=a, captcha_b=b, error="Укажите имя и телефон")
+
     if not re.match(r'^[\d\s\+\-\(\)]+$', phone):
-        return render_template("cart.html", items=items, total=total, cart_count=cart_count, error="Телефон должен содержать только цифры")
+        a, b, _ = make_captcha()
+        session["captcha_answer"] = a + b
+        return render_template("cart.html", items=items, total=total, cart_count=cart_count,
+                               captcha_a=a, captcha_b=b, error="Телефон должен содержать только цифры")
+
+    if not captcha.isdigit() or int(captcha) != session.get("captcha_answer"):
+        a, b, _ = make_captcha()
+        session["captcha_answer"] = a + b
+        return render_template("cart.html", items=items, total=total, cart_count=cart_count,
+                               captcha_a=a, captcha_b=b, error="Неверный ответ на проверочный вопрос")
 
     try:
         send_order_notification(name, phone, items, total)
         session["cart"] = {}
+        LAST_ORDER[ip] = now
         return render_template("cart.html", items=[], total=0, cart_count=0, success=True)
     except Exception as e:
-        return render_template("cart.html", items=items, total=total, cart_count=cart_count, error=str(e))
+        a, b, _ = make_captcha()
+        session["captcha_answer"] = a + b
+        return render_template("cart.html", items=items, total=total, cart_count=cart_count,
+                               captcha_a=a, captcha_b=b, error=str(e))
 
 
 if __name__ == "__main__":
